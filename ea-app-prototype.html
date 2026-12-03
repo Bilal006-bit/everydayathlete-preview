@@ -1,0 +1,317 @@
+<title>Everyday Athlete App</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a single phone-framed app mock; screens swap in place, fixed bottom nav. Brand = GB teal + lime. */
+:root{
+  --canvas:#e9f2f3; --card:#ffffff; --ink:#123f4c; --teal:#144858; --teal-2:#1d5f70;
+  --lime:#d6e800; --light:#cbe3e5; --mid:#377b88; --line:#dde7e9; --muted:#5a7179;
+  --good:#2f8f6b; --shadow:0 10px 30px rgba(18,63,76,.14);
+  --fdisplay:"Space Grotesk",system-ui,sans-serif; --fbody:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --canvas:#0b171b; --card:#102a31; --ink:#e7f1f2; --teal:#15525f; --teal-2:#1d6575;
+  --lime:#d6e800; --light:#173942; --mid:#5aa6b3; --line:#204149; --muted:#9ab5bb;
+  --good:#54c79a; --shadow:0 10px 30px rgba(0,0,0,.4); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --canvas:#0b171b; --card:#102a31; --ink:#e7f1f2; --teal:#15525f; --teal-2:#1d6575;
+  --lime:#d6e800; --light:#173942; --mid:#5aa6b3; --line:#204149; --muted:#9ab5bb;
+  --good:#54c79a; --shadow:0 10px 30px rgba(0,0,0,.4); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--canvas);color:var(--ink);font-family:var(--fbody);line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:24px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:100%}
+html,body{height:100%}
+h1,h2,h3,h4{font-family:var(--fdisplay);margin:0;line-height:1.12;text-wrap:balance;font-weight:600}
+p{margin:0}
+.caption{max-width:390px;text-align:center;color:var(--muted);font-size:13px}
+.caption b{color:var(--ink)}
+
+/* phone */
+.phone{width:100%;max-width:390px;height:min(780px,88vh);background:var(--card);border-radius:30px;
+  box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;position:relative;border:1px solid var(--line)}
+.statusbar{height:26px;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);letter-spacing:.3px}
+.app{flex:1;min-height:0;display:flex;flex-direction:column}
+.appbar{background:var(--teal);color:#fff;padding:14px 18px;flex:none;display:flex;align-items:center;justify-content:space-between}
+.appbar .brand{font-family:var(--fdisplay);font-weight:700;letter-spacing:.5px}
+.appbar .brand span{color:var(--lime)}
+.appbar .right{font-size:12px;color:#cfe6e8}
+.view{flex:1;min-height:0;overflow-y:auto;padding:18px 18px 90px}
+.screen{display:none;flex-direction:column;gap:16px}
+.screen.active{display:flex}
+.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--mid);text-transform:uppercase}
+
+/* bottom nav */
+.nav{position:absolute;left:0;right:0;bottom:0;height:68px;background:var(--card);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px}
+.nav button{border:0;background:none;color:var(--muted);font-family:var(--fbody);font-size:10px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;border-radius:10px}
+.nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.nav button.active{color:var(--teal)}
+:root[data-theme="dark"] .nav button.active,.nav button.active{color:var(--mid)}
+
+/* bits */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card.teal{background:var(--teal);color:#fff;border-color:transparent}
+.card.teal .muted,.card.teal .eyebrow{color:#bfe0e3}
+.btn{font-family:var(--fbody);font-weight:700;font-size:15px;border:0;border-radius:12px;padding:13px 16px;cursor:pointer;width:100%;
+  background:var(--lime);color:#123f4c}
+.btn.sec{background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--mid);color:var(--teal)}
+:root[data-theme="dark"] .btn.ghost{color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--light);border-color:var(--mid)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;color:var(--ink);font-family:var(--fbody)}
+.tool .ic{width:34px;height:34px;border-radius:10px;background:var(--light);display:grid;place-items:center}
+.tool .ic svg{width:19px;height:19px;stroke:var(--teal);fill:none;stroke-width:1.8}
+.tool b{font-size:14px;font-family:var(--fdisplay)}
+.tool small{color:var(--muted);font-size:11.5px}
+.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--light);border-radius:12px;padding:12px 10px}
+.stat b{display:block;font-family:var(--fdisplay);font-size:22px}
+.stat small{font-size:11px;color:var(--muted)}
+.label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--canvas);border:1px solid var(--line);border-radius:10px;padding:11px;min-height:44px}
+.ex{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:8px}
+.ex .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ex h4{font-size:15px}
+.target{background:var(--light);border-radius:8px;padding:5px 9px;font-size:12px;color:var(--teal);display:inline-block}
+.setrow{display:grid;grid-template-columns:30px 1fr 1fr 42px;gap:7px;align-items:center}
+.setrow input{padding:8px;text-align:center;min-height:40px}
+.setrow .n{font-size:12px;color:var(--muted);text-align:center}
+.done{border:1px solid var(--mid);background:var(--card);border-radius:9px;min-height:40px;cursor:pointer;color:var(--mid)}
+.done[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:6px}
+.bars .b{flex:1;background:var(--light);border-radius:7px 7px 0 0;position:relative;display:flex;justify-content:center;align-items:flex-end}
+.bars .b span{position:absolute;bottom:-20px;font-size:10px;color:var(--muted)}
+.bars .b i{display:block;width:100%;background:var(--mid);border-radius:7px 7px 0 0}
+.listitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.listitem:last-child{border:0}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--light);color:var(--teal)}
+.pill.good{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}
+.toast{position:absolute;left:14px;right:14px;bottom:80px;background:var(--teal);color:#fff;padding:12px 14px;border-radius:12px;font-size:13px;text-align:center;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.seg button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.hidden{display:none!important}
+.big{font-family:var(--fdisplay);font-size:34px;font-weight:700}
+.themebtn{position:fixed;top:10px;right:14px;z-index:20;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer}
+a.link{color:var(--mid);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;border-bottom:1px solid var(--mid)}
+</style>
+
+<button class="themebtn" onclick="toggleTheme()">◐ Theme</button>
+
+<p class="caption"><b>Everyday Athlete — app prototype.</b> Tap through the flow: onboarding → home → the tools → logging → progress. For sign-off; not final visuals.</p>
+
+<div class="phone">
+  <div class="statusbar">9:41 • Everyday Athlete</div>
+  <div class="app">
+    <div class="appbar">
+      <div class="brand">GB<span>·</span>EA</div>
+      <div class="right" id="appbarRight">Strength Upgrade · Wk 2</div>
+    </div>
+    <div class="view">
+
+      <!-- ONBOARDING -->
+      <section class="screen active" id="onboarding">
+        <span class="eyebrow">Welcome</span>
+        <h1 style="font-size:30px">Unleash your inner athlete.</h1>
+        <p class="muted">Let's set you up — takes about 30 seconds. You can change anything later.</p>
+        <div><span class="label">Your main goal</span>
+          <div class="chips" data-single>
+            <button class="chip" aria-pressed="true">Get stronger</button>
+            <button class="chip">Build muscle</button>
+            <button class="chip">Hybrid / HYROX</button>
+            <button class="chip">Stay consistent</button>
+          </div>
+        </div>
+        <div class="grid2">
+          <div><span class="label">Body weight (kg)</span><input value="74" inputmode="decimal"></div>
+          <div><span class="label">Height (cm)</span><input value="178" inputmode="decimal"></div>
+        </div>
+        <div><span class="label">Typical weekly activity</span>
+          <select><option>Moderate — structured training</option><option>Light — some movement</option><option>High — frequent demanding training</option></select>
+        </div>
+        <button class="btn" onclick="go('home')">Create my plan →</button>
+        <p class="muted" style="text-align:center">Already a member? <a class="link" onclick="go('home')">Log in</a></p>
+      </section>
+
+      <!-- HOME -->
+      <section class="screen" id="home">
+        <div><span class="eyebrow">Today</span><h2 style="font-size:24px;margin-top:4px">Good morning, Alex.</h2></div>
+        <div class="card teal">
+          <span class="eyebrow">Today's session</span>
+          <h3 style="font-size:20px;margin:6px 0 2px">Upper body power</h3>
+          <p class="muted" style="margin-bottom:12px">Strength Upgrade · Week 2 · ~45 min</p>
+          <button class="btn" onclick="go('tracker')">Start session →</button>
+        </div>
+        <div>
+          <span class="eyebrow">Quick tools</span>
+          <div class="grid2" style="margin-top:8px">
+            <button class="tool" onclick="go('generator')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><b>Generate workout</b><small>Build a session now</small></button>
+            <button class="tool" onclick="go('plate')"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></span><b>Build a plate</b><small>Meal + macros</small></button>
+            <button class="tool" onclick="go('planner')"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16M9 3v4"/></svg></span><b>Weekly plan</b><small>Plan your week</small></button>
+            <button class="tool" onclick="go('calc')"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg></span><b>Find your fuel</b><small>Energy + macros</small></button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:var(--fdisplay)">This week</b><span class="pill">3 of 4 sessions</span></div>
+          <div class="bars" style="margin-top:14px;height:64px">
+            <div class="b"><i style="height:70%"></i></div><div class="b"><i style="height:90%"></i></div><div class="b"><i style="height:55%"></i></div><div class="b"><i style="height:12%;background:var(--line)"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GENERATOR -->
+      <section class="screen" id="generator">
+        <div><span class="eyebrow">Athlete's exercise hub</span><h2 style="font-size:23px;margin-top:4px">Generate your workout</h2></div>
+        <div><span class="label">Format</span><div class="chips" data-single><button class="chip" aria-pressed="true">Full body</button><button class="chip">Upper</button><button class="chip">Lower</button><button class="chip">Conditioning</button></div></div>
+        <div><span class="label">Time</span><div class="chips" data-single><button class="chip">20 min</button><button class="chip" aria-pressed="true">45 min</button><button class="chip">60 min</button></div></div>
+        <div><span class="label">Equipment</span><div class="chips"><button class="chip" aria-pressed="true">Dumbbells</button><button class="chip" aria-pressed="true">Bench</button><button class="chip">Barbell</button><button class="chip">Bands</button><button class="chip">Bodyweight</button></div></div>
+        <button class="btn" onclick="document.getElementById('genResult').classList.remove('hidden')">Generate my workout</button>
+        <div id="genResult" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+          <div class="card teal"><span class="eyebrow">Your session</span><h3 style="margin:4px 0">Upper body power · 45 min</h3><p class="muted">6 moves · dumbbells + bench</p></div>
+          <div class="ex"><div class="top"><h4>Dumbbell bench press</h4><span class="target">4 × 6–8</span></div><p class="muted">Control the lowering; leave 1–2 reps in reserve.</p></div>
+          <div class="ex"><div class="top"><h4>One-arm row</h4><span class="target">4 × 8–10</span></div><p class="muted">Flat back, drive the elbow to the hip.</p></div>
+          <div class="ex"><div class="top"><h4>Incline press</h4><span class="target">3 × 10</span></div></div>
+          <div class="ex"><div class="top"><h4>Rear-delt fly</h4><span class="target">3 × 12–15</span></div></div>
+          <button class="btn sec" onclick="go('tracker')">Send to tracker →</button>
+        </div>
+      </section>
+
+      <!-- TRACKER -->
+      <section class="screen" id="tracker">
+        <div><span class="eyebrow">Track your performance</span><h2 style="font-size:23px;margin-top:4px">Upper body power</h2><p class="muted">Tap a set as you finish it. Last time's numbers are pre-filled.</p></div>
+        <div class="ex">
+          <div class="top"><h4>Dumbbell bench press</h4><span class="target">Target 4 × 6–8</span></div>
+          <div class="setrow"><span class="n">#</span><span class="n">kg</span><span class="n">reps</span><span class="n">✓</span></div>
+          <div class="setrow"><span class="n">1</span><input value="30"><input value="8"><button class="done" aria-pressed="true" onclick="toggle(this)">✓</button></div>
+          <div class="setrow"><span class="n">2</span><input value="30"><input value="7"><button class="done" onclick="toggle(this)">✓</button></div>
+          <div class="setrow"><span class="n">3</span><input value="30"><input value="6"><button class="done" onclick="toggle(this)">✓</button></div>
+        </div>
+        <div class="ex">
+          <div class="top"><h4>One-arm row</h4><span class="target">Target 4 × 8–10</span></div>
+          <div class="setrow"><span class="n">1</span><input value="26"><input value="10"><button class="done" onclick="toggle(this)">✓</button></div>
+          <div class="setrow"><span class="n">2</span><input value="26"><input value="9"><button class="done" onclick="toggle(this)">✓</button></div>
+        </div>
+        <button class="btn" onclick="finish()">Finish &amp; save session</button>
+      </section>
+
+      <!-- PLATE -->
+      <section class="screen" id="plate">
+        <div><span class="eyebrow">Athlete's kitchen</span><h2 style="font-size:23px;margin-top:4px">Build your plate</h2></div>
+        <div><span class="label">Search ingredients</span><input placeholder="e.g. chicken, rice, tofu"></div>
+        <div class="card" style="padding:4px 14px">
+          <div class="listitem"><span>Chicken breast (raw) · 150 g</span><span class="muted">180 kcal</span></div>
+          <div class="listitem"><span>Rice (dry) · 75 g</span><span class="muted">266 kcal</span></div>
+          <div class="listitem"><span>Broccoli · 150 g</span><span class="muted">51 kcal</span></div>
+          <div class="listitem"><span>Olive oil · 10 g</span><span class="muted">88 kcal</span></div>
+        </div>
+        <div class="card teal">
+          <span class="eyebrow">Per serving</span>
+          <div class="big" style="margin:4px 0 10px">585 kcal</div>
+          <div class="stats"><div class="stat" style="background:rgba(255,255,255,.12)"><b style="font-size:18px">41 g</b><small style="color:#bfe0e3">Protein</small></div><div class="stat" style="background:rgba(255,255,255,.12)"><b style="font-size:18px">62 g</b><small style="color:#bfe0e3">Carbs</small></div><div class="stat" style="background:rgba(255,255,255,.12)"><b style="font-size:18px">18 g</b><small style="color:#bfe0e3">Fat</small></div></div>
+        </div>
+        <div class="row"><button class="btn" style="flex:1" onclick="go('planner')">Add to weekly plan</button><button class="btn ghost" style="flex:1" onclick="toastMsg('Meal saved')">Save meal</button></div>
+        <p class="muted" style="text-align:center"><a class="link" onclick="go('calc')">Open Find your fuel →</a></p>
+      </section>
+
+      <!-- PLANNER -->
+      <section class="screen" id="planner">
+        <div><span class="eyebrow">Athlete's kitchen</span><h2 style="font-size:23px;margin-top:4px">Weekly plan</h2></div>
+        <div class="seg"><button aria-pressed="true">Mon</button><button>Tue</button><button>Wed</button><button>Thu</button><button>Fri</button><button>Sat</button><button>Sun</button></div>
+        <div class="card" style="padding:4px 14px">
+          <div class="listitem"><div><b style="font-family:var(--fdisplay)">Breakfast</b><div class="muted">Tiramisu overnight oats</div></div><span class="pill">480 kcal</span></div>
+          <div class="listitem"><div><b style="font-family:var(--fdisplay)">Lunch</b><div class="muted">Lemon herb chicken rice bowl</div></div><span class="pill">620 kcal</span></div>
+          <div class="listitem"><div><b style="font-family:var(--fdisplay)">Dinner</b><div class="muted">Salmon, broccoli &amp; potato</div></div><span class="pill">640 kcal</span></div>
+          <div class="listitem"><div><b style="font-family:var(--fdisplay)">Snack</b><div class="muted">Skyr berry granola</div></div><span class="pill">250 kcal</span></div>
+        </div>
+        <div class="card"><div style="display:flex;justify-content:space-between"><b style="font-family:var(--fdisplay)">Day total</b><b style="font-family:var(--fdisplay)">1,990 kcal</b></div><div class="muted" style="margin-top:4px">Protein 142 g · Carbs 198 g · Fat 63 g</div></div>
+        <button class="btn sec" onclick="document.getElementById('grocery').classList.toggle('hidden')">Generate grocery list</button>
+        <div id="grocery" class="hidden card" style="padding:4px 14px"><div class="listitem"><span>Chicken breast</span><span class="muted">450 g</span></div><div class="listitem"><span>Rice (dry)</span><span class="muted">300 g</span></div><div class="listitem"><span>Salmon</span><span class="muted">300 g</span></div><div class="listitem"><span>Broccoli</span><span class="muted">480 g</span></div></div>
+      </section>
+
+      <!-- CALC -->
+      <section class="screen" id="calc">
+        <div><span class="eyebrow">Athlete's kitchen</span><h2 style="font-size:23px;margin-top:4px">Find your fuel</h2><p class="muted">Estimate daily energy and macros.</p></div>
+        <div class="grid2"><div><span class="label">Age</span><input value="29"></div><div><span class="label">Sex</span><select><option>Female equation</option><option selected>Male equation</option></select></div><div><span class="label">Weight (kg)</span><input value="74"></div><div><span class="label">Height (cm)</span><input value="178"></div></div>
+        <div><span class="label">Training demand</span><select><option>Moderate — 3–4 sessions · 1.8 g/kg</option><option>High — 5–6 sessions · 2.0 g/kg</option></select></div>
+        <button class="btn" onclick="document.getElementById('calcRes').classList.remove('hidden')">Calculate my fuel →</button>
+        <div id="calcRes" class="hidden card teal">
+          <span class="eyebrow">Your daily starting point</span>
+          <div class="big" style="margin:4px 0 10px">2,680 kcal</div>
+          <div class="stats"><div class="stat" style="background:rgba(255,255,255,.12)"><b style="font-size:18px">133 g</b><small style="color:#bfe0e3">Protein</small></div><div class="stat" style="background:rgba(255,255,255,.12)"><b style="font-size:18px">320 g</b><small style="color:#bfe0e3">Carbs</small></div><div class="stat" style="background:rgba(255,255,255,.12)"><b style="font-size:18px">74 g</b><small style="color:#bfe0e3">Fat</small></div></div>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="screen" id="progress">
+        <div><span class="eyebrow">Your journey</span><h2 style="font-size:23px;margin-top:4px">Progress</h2></div>
+        <div class="stats"><div class="stat"><b>18</b><small>Sessions</small></div><div class="stat"><b>12.4k</b><small>kg lifted</small></div><div class="stat"><b>5</b><small>Week streak</small></div></div>
+        <div class="card"><b style="font-family:var(--fdisplay)">Weekly training volume</b>
+          <div class="bars" style="margin-top:16px"><div class="b"><i style="height:48%"></i><span>W1</span></div><div class="b"><i style="height:62%"></i><span>W2</span></div><div class="b"><i style="height:55%"></i><span>W3</span></div><div class="b"><i style="height:78%"></i><span>W4</span></div><div class="b"><i style="height:90%;background:var(--teal)"></i><span>W5</span></div></div>
+        </div>
+        <div><span class="eyebrow">Recent sessions</span>
+          <div class="card" style="padding:4px 14px;margin-top:8px">
+            <div class="listitem"><div><b style="font-family:var(--fdisplay)">Upper body power</b><div class="muted">Today · 6 moves</div></div><span class="pill good">Logged</span></div>
+            <div class="listitem"><div><b style="font-family:var(--fdisplay)">Lower strength</b><div class="muted">2 days ago · 5 moves</div></div><span class="pill good">Logged</span></div>
+            <div class="listitem"><div><b style="font-family:var(--fdisplay)">Conditioning</b><div class="muted">4 days ago · 20 min</div></div><span class="pill good">Logged</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="screen" id="profile">
+        <div><span class="eyebrow">Account</span><h2 style="font-size:23px;margin-top:4px">Alex Becker</h2><p class="muted">alex@example.com</p></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-family:var(--fdisplay)">Membership</b><div class="muted">Annual plan · renews 12 Jan 2027</div></div><span class="pill good">Active</span></div><button class="btn ghost" style="margin-top:12px" onclick="toastMsg('Opens Stripe billing')">Manage billing</button></div>
+        <div class="card" style="padding:4px 14px">
+          <div class="listitem"><span>My programme</span><span class="muted">Strength Upgrade ›</span></div>
+          <div class="listitem"><span>Notifications</span><span class="muted">On ›</span></div>
+          <div class="listitem"><span>Export my data</span><span class="muted">›</span></div>
+          <div class="listitem"><span>Delete account</span><span class="muted">›</span></div>
+        </div>
+        <div class="card teal"><span class="eyebrow">Upcoming event</span><h3 style="margin:4px 0">Saturday group HYROX</h3><p class="muted" style="margin-bottom:12px">14 Dec · 10:00 · Berlin</p><button class="btn" onclick="toastMsg('You are registered')">Join event</button></div>
+        <button class="btn ghost" onclick="go('onboarding')">Log out</button>
+      </section>
+
+    </div>
+    <div class="toast" id="toast"></div>
+    <nav class="nav" id="nav">
+      <button data-nav="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>Home</button>
+      <button data-nav="generator" onclick="go('generator')"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Train</button>
+      <button data-nav="plate" onclick="go('plate')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg>Nutrition</button>
+      <button data-nav="progress" onclick="go('progress')"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16l3-4 3 2 4-6"/></svg>Progress</button>
+      <button data-nav="profile" onclick="go('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1-4 5-5 7-5s6 1 7 5"/></svg>Me</button>
+    </nav>
+  </div>
+</div>
+
+<p class="caption">Screens: onboarding · home · generator · tracker · build a plate · weekly plan · fuel calculator · progress · profile &amp; billing. The dashboard and website prototypes follow in the same style.</p>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+  var navMap={home:'home',generator:'generator',plate:'plate',progress:'progress',profile:'profile',tracker:'generator',planner:'plate',calc:'plate',onboarding:null};
+  var active=navMap[id];
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===active));
+  document.getElementById('nav').style.display = id==='onboarding'?'none':'';
+  document.querySelector('.view').scrollTop=0;
+}
+function toggle(el){el.setAttribute('aria-pressed', el.getAttribute('aria-pressed')==='true'?'false':'true');}
+var toastT;
+function toastMsg(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800);}
+function finish(){toastMsg('Session saved to your history');setTimeout(()=>go('progress'),700);}
+document.querySelectorAll('.chips[data-single]').forEach(g=>g.addEventListener('click',e=>{var b=e.target.closest('.chip');if(!b)return;g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));}));
+document.querySelectorAll('.chips:not([data-single])').forEach(g=>g.addEventListener('click',e=>{var b=e.target.closest('.chip');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');}));
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));}));
+function toggleTheme(){var r=document.documentElement;var cur=r.getAttribute('data-theme');var dark=cur?cur==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.setAttribute('data-theme',dark?'light':'dark');}
+go('onboarding');
+</script>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyday Athlete — Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#e9f2f3; --card:#ffffff; --ink:#123f4c; --teal:#144858; --teal-2:#1d5f70;
+  --lime:#d6e800; --mid:#377b88; --line:#dde7e9; --muted:#5a7179;
+  --shadow:0 10px 30px rgba(18,63,76,.14);
+  --fdisplay:"Space Grotesk",system-ui,sans-serif; --fbody:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--fbody);line-height:1.5;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 20px 60px}
+h1,h2,h3{font-family:var(--fdisplay);margin:0;line-height:1.1;font-weight:700}
+.wrap{width:100%;max-width:640px}
+.brand{font-family:var(--fdisplay);font-weight:700;letter-spacing:.5px;font-size:15px;color:var(--teal);margin-bottom:28px}
+.brand span{color:var(--lime);-webkit-text-stroke:.4px var(--teal)}
+.hero{margin-bottom:32px}
+.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--mid);text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-size:30px;margin-bottom:12px}
+.hero p{color:var(--muted);font-size:15px;max-width:52ch}
+.cards{display:grid;gap:16px}
+.cardlink{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:22px 22px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
+.cardlink:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(18,63,76,.2)}
+.cardlink .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.cardlink h2{font-size:19px}
+.chip{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--lime);color:var(--teal);border-radius:999px;padding:6px 12px}
+.cardlink p{color:var(--muted);font-size:14px;margin:0}
+.arrow{color:var(--teal);font-weight:700;font-size:14px;margin-top:14px;display:inline-flex;align-items:center;gap:6px;font-family:var(--fdisplay)}
+.foot{margin-top:40px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">EVERYDAY<span> ATHLETE</span></div>
+
+  <div class="hero">
+    <div class="eyebrow">Early preview</div>
+    <h1>App prototype &amp; theme</h1>
+    <p>A first look at the Everyday Athlete app concept and visual direction. Open each below — best viewed on your phone.</p>
+  </div>
+
+  <div class="cards">
+    <a class="cardlink" href="ea-app-prototype.html">
+      <div class="top">
+        <h2>App Prototype</h2>
+        <span class="chip">Interactive</span>
+      </div>
+      <p>Clickable screens: the member sees their plan first, with a free Week 1 preview as the hook.</p>
+      <span class="arrow">Open prototype →</span>
+    </a>
+
+    <a class="cardlink" href="ea-theme-directions.html">
+      <div class="top">
+        <h2>Theme Directions</h2>
+        <span class="chip">Visual</span>
+      </div>
+      <p>Colour, type and styling directions for the app's look and feel.</p>
+      <span class="arrow">Open theme →</span>
+    </a>
+  </div>
+
+  <div class="foot">Everyday Athlete — private preview. Please don't share further.</div>
+</div>
+</body>
+</html>

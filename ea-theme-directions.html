@@ -1,0 +1,124 @@
+<title>EA Theme Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: three theme directions side by side; each is the same app home screen with its own palette. */
+:root{
+  --pg:#eef1f2; --pgcard:#ffffff; --pgink:#16242a; --pgmut:#5d7077; --pgline:#dce5e7; --pgaccent:#144858;
+  --fdisplay:"Space Grotesk",system-ui,sans-serif; --fbody:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --pg:#0c1417; --pgcard:#122025; --pgink:#e7f0f1; --pgmut:#93a7ac; --pgline:#20343a; --pgaccent:#58a6b1; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --pg:#0c1417; --pgcard:#122025; --pgink:#e7f0f1; --pgmut:#93a7ac; --pgline:#20343a; --pgaccent:#58a6b1; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--pg);color:var(--pgink);font-family:var(--fbody);line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:30px}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--fdisplay);margin:0;line-height:1.12;font-weight:600;text-wrap:balance}
+.lead{max-width:640px;margin:10px 0 0;color:var(--pgmut)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--pgaccent)}
+.themebtn{position:fixed;top:12px;right:16px;z-index:20;border:1px solid var(--pgline);background:var(--pgcard);color:var(--pgink);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:30px}
+.option{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ohead h3{font-size:21px}
+.ohead .vibe{color:var(--pgmut);font-size:14px;margin-top:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips span{font-size:11px;font-weight:600;border:1px solid var(--pgline);color:var(--pgmut);border-radius:999px;padding:4px 10px}
+.ofoot{font-size:13px;color:var(--pgmut)}
+.ofoot b{color:var(--pgink);font-family:var(--fdisplay)}
+
+/* phone shell (palette comes from inline --vars) */
+.phone{width:100%;max-width:330px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:30px;
+  overflow:hidden;box-shadow:0 14px 34px rgba(16,30,36,.16);font-family:var(--font)}
+.pbar{height:24px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--mut);background:var(--bg)}
+.appbar{background:var(--appbg);color:var(--appink);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--appline,transparent)}
+.appbar .brand{font-family:var(--fdisplay);font-weight:700;letter-spacing:.5px;font-size:15px}
+.appbar .brand i{color:var(--dot);font-style:normal}
+.appbar .r{font-size:11px;opacity:.8}
+.pbody{padding:16px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.greet .eb{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.greet h4{color:var(--ink);font-size:19px;margin-top:3px}
+.today{background:var(--todaybg);border:1px solid var(--todayline,transparent);border-radius:var(--rad);padding:15px}
+.today .eb{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--todayeb)}
+.today h5{font-family:var(--fdisplay);color:var(--todayink);font-size:17px;margin:5px 0 2px}
+.today p{color:var(--todaysub);font-size:12px;margin:0 0 12px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:calc(var(--rad) - 4px);padding:11px;font-family:var(--fbody);font-weight:700;font-size:14px;background:var(--btnbg);color:var(--btnink);cursor:pointer}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px;display:flex;flex-direction:column;gap:6px}
+.tile .ic{width:30px;height:30px;border-radius:9px;background:var(--tileic);display:grid;place-items:center}
+.tile .ic svg{width:17px;height:17px;stroke:var(--tileicink);fill:none;stroke-width:1.8}
+.tile b{font-family:var(--fdisplay);color:var(--ink);font-size:13px}
+.tile small{color:var(--mut);font-size:11px}
+.week{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px}
+.week .top{display:flex;justify-content:space-between;align-items:center}
+.week .top b{font-family:var(--fdisplay);color:var(--ink);font-size:14px}
+.week .pill{font-size:10px;font-weight:700;background:var(--tileic);color:var(--tileicink);border-radius:999px;padding:3px 9px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:46px;margin-top:12px}
+.bars i{flex:1;background:var(--bartrack);border-radius:5px 5px 0 0;display:block}
+.bars i.on{background:var(--barfill)}
+.muted{color:var(--mut)}
+</style>
+
+<button class="themebtn" onclick="tgl()">◐ Page theme</button>
+
+<div class="wrap">
+  <span class="eyebrow">Everyday Athlete · look & feel</span>
+  <h1 style="font-size:30px;margin-top:8px">Three directions for the app.</h1>
+  <p class="lead">Same screen, same features — three personalities for the revamp. Pick the one that best fits how GB wants to feel to a new member, or mix the parts you like. This is about look and feel; the flows are already set.</p>
+
+  <div class="board" id="board"></div>
+
+  <p class="muted" style="margin-top:28px;font-size:13px">Each phone is the live Home screen rendered in its own palette, radius and type. Toggle the page theme top-right to see the chrome adapt; the three palettes stay fixed on purpose.</p>
+</div>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script>
+var ICONS={
+  gen:'<path d="M4 7h16M4 12h10M4 17h7"/>',
+  plate:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16"/>',
+  plan:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16M9 3v4"/>',
+  fuel:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/>'
+};
+var THEMES=[
+ {name:'Signature', vibe:'The current GB brand — energetic and unmistakable.', best:'Keeps the brand loud and familiar; the lime pops and drives action.',
+  chips:['Teal + lime','Bold','On-brand'],
+  v:{'--bg':'#eef5f6','--card':'#ffffff','--ink':'#123f4c','--mut':'#5a7179','--line':'#dde7e9','--accent':'#144858','--rad':'16px',
+     '--font':'Inter, system-ui, sans-serif','--appbg':'#144858','--appink':'#ffffff','--dot':'#d6e800',
+     '--todaybg':'#144858','--todayink':'#ffffff','--todaysub':'#bfe0e3','--todayeb':'#d6e800',
+     '--btnbg':'#d6e800','--btnink':'#123f4c','--tileic':'#cbe3e5','--tileicink':'#144858','--bartrack':'#cbe3e5','--barfill':'#377b88'}},
+ {name:'Lean', vibe:'Modern, minimal, sleek — lots of air, one quiet accent.', best:'Reads premium and effortless; appeals to a design-led, Apple-ish audience.',
+  chips:['Minimal','Mono accent','Airy'],
+  v:{'--bg':'#f6f7f4','--card':'#ffffff','--ink':'#14171b','--mut':'#848b92','--line':'#ecedea','--accent':'#16343d','--rad':'18px',
+     '--font':'Inter, system-ui, sans-serif','--appbg':'#ffffff','--appink':'#14171b','--appline':'#eceeea','--dot':'#16343d',
+     '--todaybg':'#ffffff','--todayline':'#eceeea','--todayink':'#14171b','--todaysub':'#848b92','--todayeb':'#16343d',
+     '--btnbg':'#14171b','--btnink':'#ffffff','--tileic':'#f0f2ee','--tileicink':'#16343d','--bartrack':'#edefeb','--barfill':'#16343d'}},
+ {name:'Midnight', vibe:'Dark and premium — athletic, high-contrast, lime glow.', best:'Feels serious and sporty; great for an app people open at 6am.',
+  chips:['Dark','Premium','Lime glow'],
+  v:{'--bg':'#0b0e11','--card':'#14181d','--ink':'#eef2f4','--mut':'#8a949c','--line':'#222a30','--accent':'#d6e800','--rad':'16px',
+     '--font':'Inter, system-ui, sans-serif','--appbg':'#0b0e11','--appink':'#ffffff','--appline':'#1b2228','--dot':'#d6e800',
+     '--todaybg':'#182026','--todayink':'#ffffff','--todaysub':'#9fb0b6','--todayeb':'#d6e800',
+     '--btnbg':'#d6e800','--btnink':'#0b0e11','--tileic':'#1b2228','--tileicink':'#d6e800','--bartrack':'#222a30','--barfill':'#d6e800'}}
+];
+function tile(ic,b,s){return '<div class="tile"><span class="ic"><svg viewBox="0 0 24 24">'+ICONS[ic]+'</svg></span><b>'+b+'</b><small>'+s+'</small></div>';}
+function phone(t){
+  var style=Object.keys(t.v).map(k=>k+':'+t.v[k]).join(';');
+  return '<div class="phone" style="'+style+'">'+
+    '<div class="pbar">9:41</div>'+
+    '<div class="appbar"><span class="brand">GB<i>·</i>EA</span><span class="r">Strength Upgrade · Wk 2</span></div>'+
+    '<div class="pbody">'+
+      '<div class="greet"><div class="eb">Today</div><h4>Good morning, Alex.</h4></div>'+
+      '<div class="today"><div class="eb">Today’s session</div><h5>Upper body power</h5><p>Strength Upgrade · Week 2 · ~45 min</p><button class="btn">Start session →</button></div>'+
+      '<div class="tiles">'+tile('gen','Generate','Build a session')+tile('plate','Plate','Meal + macros')+tile('plan','Weekly plan','Plan the week')+tile('fuel','Find fuel','Energy + macros')+'</div>'+
+      '<div class="week"><div class="top"><b>This week</b><span class="pill">3 of 4</span></div><div class="bars"><i style="height:62%"></i><i class="on" style="height:85%"></i><i style="height:50%"></i><i style="height:14%"></i></div></div>'+
+    '</div></div>';
+}
+document.getElementById('board').innerHTML=THEMES.map(t=>
+  '<div class="option"><div class="ohead"><h3>'+t.name+'</h3><div class="vibe">'+t.vibe+'</div>'+
+  '<div class="chips">'+t.chips.map(c=>'<span>'+c+'</span>').join('')+'</div></div>'+
+  phone(t)+
+  '<div class="ofoot"><b>Best for:</b> '+t.best+'</div></div>'
+).join('');
+function tgl(){var r=document.documentElement;var c=r.getAttribute('data-theme');var dark=c?c==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.setAttribute('data-theme',dark?'light':'dark');}
+</script>
