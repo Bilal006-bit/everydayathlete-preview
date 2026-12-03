@@ -1,61 +1,71 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Everyday Athlete — Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --canvas:#e9f2f3; --card:#ffffff; --ink:#123f4c; --teal:#144858; --teal-2:#1d5f70;
-  --lime:#d6e800; --mid:#377b88; --line:#dde7e9; --muted:#5a7179;
-  --shadow:0 10px 30px rgba(18,63,76,.14);
-  --fdisplay:"Space Grotesk",system-ui,sans-serif; --fbody:"Inter",system-ui,sans-serif;
+  --bg:#e7e5e4;        /* stone-200 */
+  --card:#ffffff;
+  --ink:#18181B;       /* zinc-900 */
+  --muted:#78716c;     /* stone-500 */
+  --line:#e7e5e4;
+  --accent:#ea580c;    /* orange-600 */
+  --accent-soft:#ffedd5;
+  --shadow:0 10px 30px rgba(24,24,27,.10);
+  --f:"Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--fbody);line-height:1.5;
-  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 20px 60px}
-h1,h2,h3{font-family:var(--fdisplay);margin:0;line-height:1.1;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.5;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:44px 20px 60px}
 .wrap{width:100%;max-width:640px}
-.brand{font-family:var(--fdisplay);font-weight:700;letter-spacing:.5px;font-size:15px;color:var(--teal);margin-bottom:28px}
-.brand span{color:var(--lime);-webkit-text-stroke:.4px var(--teal)}
-.hero{margin-bottom:32px}
-.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--mid);text-transform:uppercase;margin-bottom:10px}
-.hero h1{font-size:30px;margin-bottom:12px}
-.hero p{color:var(--muted);font-size:15px;max-width:52ch}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:30px}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--ink);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-weight:900;letter-spacing:-.03em;font-size:15px}
+.brand .name{font-weight:800;letter-spacing:-.01em;font-size:15px}
+.hero{margin-bottom:30px}
+.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-size:30px;font-weight:900;letter-spacing:-.02em;margin:0 0 12px}
+.hero p{color:var(--muted);font-size:15px;max-width:54ch;margin:0}
 .cards{display:grid;gap:16px}
 .cardlink{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
-  border-radius:18px;padding:22px 22px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
-.cardlink:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(18,63,76,.2)}
-.cardlink .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-.cardlink h2{font-size:19px}
-.chip{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  background:var(--lime);color:var(--teal);border-radius:999px;padding:6px 12px}
+  border-radius:20px;padding:22px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
+.cardlink:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(24,24,27,.16)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.cardlink h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:0}
+.chip{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 12px}
 .cardlink p{color:var(--muted);font-size:14px;margin:0}
-.arrow{color:var(--teal);font-weight:700;font-size:14px;margin-top:14px;display:inline-flex;align-items:center;gap:6px;font-family:var(--fdisplay)}
-.foot{margin-top:40px;color:var(--muted);font-size:12px;text-align:center}
+.arrow{color:var(--ink);font-weight:800;font-size:14px;margin-top:14px;display:inline-flex;align-items:center;gap:6px}
+.arrow b{color:var(--accent)}
+.foot{margin-top:38px;color:var(--muted);font-size:12px;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand">EVERYDAY<span> ATHLETE</span></div>
+  <div class="brand">
+    <div class="logo">EA</div>
+    <div class="name">Everyday Athlete</div>
+  </div>
 
   <div class="hero">
     <div class="eyebrow">Early preview</div>
-    <h1>App prototype &amp; theme</h1>
-    <p>A first look at the Everyday Athlete app concept and visual direction. Open each below — best viewed on your phone.</p>
+    <h1>App prototype &amp; visual direction</h1>
+    <p>A first look at the Everyday Athlete app and its look &amp; feel. Open the prototype below — it's interactive and best viewed on your phone.</p>
   </div>
 
   <div class="cards">
-    <a class="cardlink" href="ea-app-prototype.html">
+    <a class="cardlink" href="app/">
       <div class="top">
         <h2>App Prototype</h2>
         <span class="chip">Interactive</span>
       </div>
-      <p>Clickable screens: the member sees their plan first, with a free Week 1 preview as the hook.</p>
-      <span class="arrow">Open prototype →</span>
+      <p>The full concept: six programmes, plan-first onboarding with a free Week 1, Busy-Week Mode, workout logging, nutrition serving scaler, and the AI coaching drawer.</p>
+      <span class="arrow">Open prototype <b>→</b></span>
     </a>
 
     <a class="cardlink" href="ea-theme-directions.html">
@@ -63,8 +73,8 @@ h1,h2,h3{font-family:var(--fdisplay);margin:0;line-height:1.1;font-weight:700}
         <h2>Theme Directions</h2>
         <span class="chip">Visual</span>
       </div>
-      <p>Colour, type and styling directions for the app's look and feel.</p>
-      <span class="arrow">Open theme →</span>
+      <p>Three directions for the app's colour, type and overall styling.</p>
+      <span class="arrow">Open theme <b>→</b></span>
     </a>
   </div>
 
